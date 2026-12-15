@@ -1,0 +1,535 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>المستويات الدراسية | منصة مسار الأعمال</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --burgundy: #501021;
+    --dark: #300A16;
+    --royal: #781D38;
+    --gold: #B99A60;
+    --light-gold: #F3D99B;
+    --cream: #FBF7F2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    text-decoration: none;
+}
+
+header {
+    background: linear-gradient(
+        120deg, #300A16, #781D38, #300A16
+    );
+    padding: 20px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-bottom: 2px solid var(--gold);
+}
+
+.brand {
+    color: var(--light-gold);
+    text-align: center;
+}
+
+.brand h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+}
+
+.brand p {
+    color: white;
+    font-size: 16px;
+}
+
+.back {
+    color: var(--light-gold);
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    padding: 10px 22px;
+    transition: 0.3s;
+}
+
+.back:hover {
+    background: var(--light-gold);
+    color: var(--dark);
+}
+
+.hero {
+    position: relative;
+    text-align: center;
+    padding: 65px 20px;
+    background: linear-gradient(
+        120deg,
+        #300A16,
+        #781D38,
+        #300A16
+    );
+    border-bottom: 2px solid var(--gold);
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid #B99A6044;
+    pointer-events: none;
+}
+
+.hero svg {
+    width: 80px;
+    height: 80px;
+    stroke: var(--light-gold);
+    fill: none;
+    stroke-width: 1.4;
+}
+
+.hero h1 {
+    font-family: 'Alexandria', sans-serif;
+    font-size: clamp(28px, 4vw, 46px);
+    color: var(--light-gold);
+    margin: 20px 0 12px;
+}
+
+.hero h2 {
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: 400;
+}
+
+.hero p {
+    color: #EDE0CF;
+    font-size: 19px;
+    margin-top: 15px;
+}
+
+main {
+    flex: 1;
+    padding: 45px 6%;
+    background: radial-gradient(
+        ellipse at top left,
+        #E8D6BC55,
+        transparent 65%
+    );
+}
+
+.breadcrumb {
+    max-width: 1250px;
+    margin: 0 auto 25px;
+    color: #785A40;
+    font-size: 15px;
+}
+
+.breadcrumb a {
+    color: var(--burgundy);
+}
+
+.section-heading {
+    text-align: center;
+    font-family: 'Alexandria', sans-serif;
+    font-size: 25px;
+    margin-bottom: 30px;
+}
+
+.levels {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 28px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.level-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: white;
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px #300A1620;
+    transition: 0.35s;
+}
+
+.level-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px #300A1635;
+}
+
+.image-container {
+    height: 230px;
+    overflow: hidden;
+    position: relative;
+    background: var(--burgundy);
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.6s;
+}
+
+.level-card:hover img {
+    transform: scale(1.07);
+}
+
+.level-number {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--dark);
+    color: var(--light-gold);
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    padding: 7px 20px;
+    font-weight: bold;
+}
+
+.card-content {
+    padding: 28px 20px;
+    text-align: center;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.card-content h2 {
+    font-family: 'Alexandria', sans-serif;
+    font-size: 25px;
+    color: var(--burgundy);
+    margin-bottom: 10px;
+}
+
+.card-content h3 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    color: #9A7439;
+    margin-bottom: 15px;
+}
+
+.card-content p {
+    color: #655457;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.enter-button {
+    display: block;
+    width: 100%;
+    margin-top: auto;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid var(--gold);
+    background: linear-gradient(
+        120deg,
+        #781D38,
+        #300A16
+    );
+    color: white;
+    font-weight: 600;
+    font-size: 17px;
+    transition: 0.3s;
+}
+
+.enter-button:hover {
+    background: var(--light-gold);
+    color: var(--dark);
+}
+
+footer {
+    background: linear-gradient(
+        120deg, #300A16, #781D38, #300A16
+    );
+    color: var(--light-gold);
+    border-top: 2px solid var(--gold);
+    text-align: center;
+    padding: 25px;
+}
+
+footer p {
+    color: white;
+    margin-top: 8px;
+    font-family: Georgia, serif;
+}
+
+a:focus-visible {
+    outline: 3px solid #B99A60;
+    outline-offset: 4px;
+}
+
+@media (max-width: 850px) {
+
+    .levels {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    header {
+        justify-content: center;
+    }
+
+    .brand h2 {
+        font-size: 23px;
+    }
+
+    .hero {
+        padding: 40px 15px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .levels {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 25px 5%;
+    }
+
+    .image-container {
+        height: 200px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="brand">
+
+        <h2 dir="ltr">Business Platform</h2>
+
+        <p>منصة مسار الأعمال</p>
+
+    </div>
+
+    <a class="back" href="index.html">
+        → العودة إلى الصفحة الرئيسية
+    </a>
+
+</header>
+
+<section class="hero">
+
+    <svg viewBox="0 0 64 64"
+         aria-hidden="true">
+
+        <path d="M3 22L32 8L61 22L32 36Z"/>
+
+        <path d="M15 29V45Q32 58 49 45V29"/>
+
+        <path d="M61 22V44"/>
+
+        <circle cx="61" cy="47" r="3"/>
+
+    </svg>
+
+    <h1>المستويات الدراسية</h1>
+
+    <h2 dir="ltr">Academic Levels</h2>
+
+    <p>
+        رحلتك التعليمية نحو التميز المهني
+    </p>
+
+</section>
+
+<main>
+
+    <div class="breadcrumb">
+
+        <a href="index.html">الرئيسية</a>
+
+        / المستويات الدراسية
+
+    </div>
+
+    <h2 class="section-heading">
+        اختاري المستوى الدراسي
+    </h2>
+
+    <div class="levels">
+
+        <!-- المستوى الأول -->
+
+        <article class="level-card">
+
+            <div class="image-container">
+
+                <img
+                src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1000&q=90"
+                alt="كتب ومصادر تعليمية">
+
+                <span class="level-number">
+                    Level 1
+                </span>
+
+            </div>
+
+            <div class="card-content">
+
+                <h2>المستوى الأول</h2>
+
+                <h3>Level 1</h3>
+
+                <p>
+                    المصادر التعليمية والأنشطة
+                    والمحتوى الدراسي الخاص
+                    بالمستوى الأول.
+                </p>
+
+                <a class="enter-button"
+                   href="level1.html">
+
+                    دخول المستوى ←
+
+                </a>
+
+            </div>
+
+        </article>
+
+        <!-- المستوى الثاني -->
+
+        <article class="level-card">
+
+            <div class="image-container">
+
+                <img
+                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=90"
+                alt="حاسوب وتحليل بيانات الأعمال">
+
+                <span class="level-number">
+                    Level 2
+                </span>
+
+            </div>
+
+            <div class="card-content">
+
+                <h2>المستوى الثاني</h2>
+
+                <h3>Level 2</h3>
+
+                <p>
+                    المصادر التعليمية والوحدات
+                    والأنشطة التطبيقية الخاصة
+                    بالمستوى الثاني.
+                </p>
+
+                <a class="enter-button"
+                   href="level2.html">
+
+                    دخول المستوى ←
+
+                </a>
+
+            </div>
+
+        </article>
+
+        <!-- المستوى الثالث -->
+
+        <article class="level-card">
+
+            <div class="image-container">
+
+                <img
+                src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1000&q=90"
+                alt="بيئة الأعمال المهنية">
+
+                <span class="level-number">
+                    Level 3
+                </span>
+
+            </div>
+
+            <div class="card-content">
+
+                <h2>المستوى الثالث</h2>
+
+                <h3>Level 3</h3>
+
+                <p>
+                    المصادر التعليمية والوحدات
+                    والمهارات المهنية المتقدمة
+                    الخاصة بالمستوى الثالث.
+                </p>
+
+                <a class="enter-button"
+                   href="level3.html">
+
+                    دخول المستوى ←
+
+                </a>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</main>
+
+<footer>
+
+    <strong>
+        إعداد وتصميم: المعلمة رانيا غفري
+    </strong>
+
+    <p dir="ltr">
+        Business Platform | BTEC Business
+    </p>
+
+</footer>
+
+</body>
+
+</html>
