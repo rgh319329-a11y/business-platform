@@ -7,19 +7,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>المستويات الدراسية | منصة مسار الأعمال</title>
+<meta name="description" content="منصة مسار الأعمال التعليمية لتخصص BTEC Business، إعداد وتصميم المعلمة رانيا غفري">
 
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#501021">
+
+<title>Business Platform | منصة مسار الأعمال</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 
+/* ==================================
+   الهوية البصرية
+================================== */
+
 :root {
+
     --burgundy: #501021;
     --dark: #300A16;
     --royal: #781D38;
     --gold: #B99A60;
     --light-gold: #F3D99B;
     --cream: #FBF7F2;
+    --ivory: #EDE0CF;
+    --white: #FFFFFF;
+    --shadow: 0 8px 25px #300A161A;
+
 }
 
 * {
@@ -28,310 +41,854 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+}
+
 body {
-    font-family: 'IBM Plex Sans Arabic', sans-serif;
+
+    font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif;
     background: var(--cream);
     color: var(--dark);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+
 }
 
 a {
     text-decoration: none;
 }
 
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+
+    outline: 3px solid var(--gold);
+    outline-offset: 4px;
+
+}
+
+/* ==================================
+   القائمة العلوية
+================================== */
+
 header {
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
     background: linear-gradient(
-        120deg, #300A16, #781D38, #300A16
+        120deg,
+        #300A16,
+        #65152C,
+        #400C1D
     );
-    padding: 20px 6%;
+
+    border-bottom: 2px solid var(--gold);
+    padding: 15px 5%;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 20px;
-    border-bottom: 2px solid var(--gold);
+    gap: 25px;
+
+    box-shadow: 0 5px 20px #00000020;
+
 }
 
 .brand {
-    color: var(--light-gold);
-    text-align: center;
-}
 
-.brand h2 {
-    font-family: Georgia, serif;
-    font-size: 28px;
-}
-
-.brand p {
+    display: flex;
+    align-items: center;
+    gap: 15px;
     color: white;
-    font-size: 16px;
+
 }
 
-.back {
+.logo {
+
+    width: 65px;
+    height: 65px;
+
+}
+
+.brand-en {
+
+    font-family: Georgia, serif;
+    font-size: 29px;
+    color: var(--light-gold);
+    font-weight: bold;
+
+}
+
+.brand-ar {
+
+    text-align: center;
+    font-size: 17px;
+
+}
+
+nav {
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+}
+
+nav a {
+
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    transition: 0.3s;
+
+}
+
+nav a:hover {
+
+    color: var(--light-gold);
+    box-shadow: inset 0 0 0 1px var(--gold);
+
+}
+
+.menu-button {
+
+    display: none;
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    color: var(--light-gold);
+    background: transparent;
+    padding: 5px 13px;
+    font-size: 24px;
+
+}
+
+/* ==================================
+   الواجهة الرئيسية
+================================== */
+
+.hero {
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 390px;
+    overflow: hidden;
+
+    background: radial-gradient(
+        ellipse at top right,
+        #781D38,
+        #300A16 80%
+    );
+
+    border-bottom: 3px solid var(--gold);
+
+}
+
+.hero-content {
+
+    padding: 45px 25px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+}
+
+.hero-label {
+
+    font-family: Georgia, serif;
+    letter-spacing: 3px;
     color: var(--light-gold);
     border: 1px solid var(--gold);
     border-radius: 30px;
-    padding: 10px 22px;
-    transition: 0.3s;
+    padding: 7px 25px;
+
 }
 
-.back:hover {
-    background: var(--light-gold);
+.hero h1 {
+
+    font-family: 'Alexandria', sans-serif;
+    font-size: clamp(28px, 4vw, 56px);
+    font-weight: 800;
+    color: var(--light-gold);
+    margin: 22px 0 12px;
+
+}
+
+.hero h2 {
+
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 3vw, 43px);
+    color: white;
+    font-weight: 400;
+
+}
+
+.hero p {
+
+    font-size: 20px;
+    color: var(--ivory);
+    margin: 18px 0 25px;
+
+}
+
+.hero-button {
+
+    display: inline-block;
+
+    background: linear-gradient(
+        135deg,
+        #B78B43,
+        #F3D99B,
+        #C69C54
+    );
+
     color: var(--dark);
+    padding: 13px 35px;
+    border-radius: 35px;
+    border: 1px solid #FFE9B5;
+    font-weight: 700;
+    font-size: 19px;
+
+    transition: 0.3s;
+
 }
 
-.hero {
+.hero-button:hover {
+
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px #D5AB6050;
+
+}
+
+.hero-image {
+
+    min-height: 390px;
     position: relative;
+    overflow: hidden;
+    background: #501021;
+
+}
+
+.hero-image img {
+
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+}
+
+.hero-image::after {
+
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to left,
+        #300A16,
+        transparent 60%
+    );
+
+    pointer-events: none;
+
+}
+
+/* ==================================
+   المحتوى ومحرك البحث
+================================== */
+
+main {
+
+    padding: 30px 4% 45px;
+
+    background:
+        radial-gradient(
+            ellipse at top left,
+            #D5B99535,
+            transparent 55%
+        ),
+        var(--cream);
+
+}
+
+.section-heading {
+
     text-align: center;
-    padding: 65px 20px;
+    font-family: 'Alexandria', sans-serif;
+    font-size: clamp(20px, 3vw, 28px);
+    margin-bottom: 25px;
+    color: var(--burgundy);
+
+}
+
+.search-box {
+
+    max-width: 800px;
+    margin: 0 auto 30px;
+    display: flex;
+
+    background: white;
+    border: 2px solid var(--gold);
+    border-radius: 40px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+
+}
+
+.search-box input {
+
+    width: 100%;
+    min-width: 0;
+    padding: 15px 25px;
+    border: none;
+    background: transparent;
+    color: var(--dark);
+    font-size: 18px;
+
+}
+
+.search-box button {
+
+    border: none;
+    background: var(--burgundy);
+    color: white;
+    padding: 10px 25px;
+
+}
+
+.search-box svg {
+
+    width: 25px;
+    height: 25px;
+
+}
+
+/* ==================================
+   بطاقات الأقسام
+================================== */
+
+.sections-grid {
+
+    max-width: 1600px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+
+}
+
+.section-card {
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    background: var(--dark);
+    border: 1px solid var(--gold);
+    border-radius: 16px;
+    overflow: hidden;
+
+    color: white;
+    box-shadow: var(--shadow);
+    transition: 0.35s;
+
+}
+
+.section-card:hover {
+
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px #50102130;
+
+}
+
+.card-image {
+
+    position: relative;
+    height: 150px;
+    overflow: hidden;
+
+    display: grid;
+    place-items: center;
+
+    background: linear-gradient(
+        135deg,
+        #EDE0CF,
+        #B99A60
+    );
+
+}
+
+.card-image img {
+
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s;
+
+}
+
+.section-card:hover img {
+
+    transform: scale(1.07);
+
+}
+
+.card-image::after {
+
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to top,
+        #300A1630,
+        transparent 60%
+    );
+
+    pointer-events: none;
+
+}
+
+.fallback-icon {
+
+    font-size: 55px;
+
+}
+
+.card-title {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    flex: 1;
+    min-height: 65px;
+    padding: 13px 8px;
+
+    background: linear-gradient(
+        120deg,
+        #781D38,
+        #300A16
+    );
+
+    border-top: 1px solid var(--gold);
+    text-align: center;
+    font-size: 17px;
+    font-weight: 600;
+
+}
+
+.card-title svg {
+
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    stroke: var(--light-gold);
+
+}
+
+#noResults {
+
+    text-align: center;
+    padding: 30px;
+    color: var(--burgundy);
+
+}
+
+[hidden] {
+
+    display: none !important;
+
+}
+
+/* ==================================
+   شريط القيم
+================================== */
+
+.values {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    padding: 22px 5%;
+
     background: linear-gradient(
         120deg,
         #300A16,
         #781D38,
         #300A16
     );
+
+    border-top: 2px solid var(--gold);
     border-bottom: 2px solid var(--gold);
-    overflow: hidden;
+
 }
 
-.hero::before {
-    content: "";
-    position: absolute;
-    inset: 12px;
-    border: 1px solid #B99A6044;
-    pointer-events: none;
-}
+.value {
 
-.hero svg {
-    width: 80px;
-    height: 80px;
-    stroke: var(--light-gold);
-    fill: none;
-    stroke-width: 1.4;
-}
-
-.hero h1 {
-    font-family: 'Alexandria', sans-serif;
-    font-size: clamp(28px, 4vw, 46px);
-    color: var(--light-gold);
-    margin: 20px 0 12px;
-}
-
-.hero h2 {
-    color: white;
-    font-family: Georgia, serif;
-    font-size: 26px;
-    font-weight: 400;
-}
-
-.hero p {
-    color: #EDE0CF;
-    font-size: 19px;
-    margin-top: 15px;
-}
-
-main {
-    flex: 1;
-    padding: 45px 6%;
-    background: radial-gradient(
-        ellipse at top left,
-        #E8D6BC55,
-        transparent 65%
-    );
-}
-
-.breadcrumb {
-    max-width: 1250px;
-    margin: 0 auto 25px;
-    color: #785A40;
-    font-size: 15px;
-}
-
-.breadcrumb a {
-    color: var(--burgundy);
-}
-
-.section-heading {
-    text-align: center;
-    font-family: 'Alexandria', sans-serif;
-    font-size: 25px;
-    margin-bottom: 30px;
-}
-
-.levels {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0,1fr));
-    gap: 28px;
-    max-width: 1250px;
-    margin: auto;
-}
-
-.level-card {
     display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    background: white;
-    border: 1px solid var(--gold);
-    border-radius: 20px;
-    box-shadow: 0 10px 30px #300A1620;
-    transition: 0.35s;
-}
-
-.level-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 35px #300A1635;
-}
-
-.image-container {
-    height: 230px;
-    overflow: hidden;
-    position: relative;
-    background: var(--burgundy);
-}
-
-.image-container img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: 0.6s;
-}
-
-.level-card:hover img {
-    transform: scale(1.07);
-}
-
-.level-number {
-    position: absolute;
-    top: 15px;
-    right: 15px;
-    background: var(--dark);
-    color: var(--light-gold);
-    border: 1px solid var(--gold);
-    border-radius: 30px;
-    padding: 7px 20px;
-    font-weight: bold;
-}
-
-.card-content {
-    padding: 28px 20px;
-    text-align: center;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
     align-items: center;
+    gap: 12px;
+    font-size: 19px;
+    font-weight: 600;
+    color: white;
+
 }
 
-.card-content h2 {
+.value svg {
+
+    width: 29px;
+    height: 29px;
+    stroke: var(--light-gold);
+
+}
+
+/* ==================================
+   عن المنصة
+================================== */
+
+.about {
+
+    max-width: 1000px;
+    margin: auto;
+    padding: 45px 25px;
+    text-align: center;
+
+}
+
+.about h2 {
+
     font-family: 'Alexandria', sans-serif;
     font-size: 25px;
     color: var(--burgundy);
-    margin-bottom: 10px;
-}
-
-.card-content h3 {
-    font-family: Georgia, serif;
-    font-size: 22px;
-    color: #9A7439;
     margin-bottom: 15px;
+
 }
 
-.card-content p {
-    color: #655457;
-    font-size: 16px;
-    line-height: 1.9;
-    margin-bottom: 25px;
+.about p {
+
+    font-size: 18px;
+    line-height: 2;
+    color: #624E50;
+
 }
 
-.enter-button {
-    display: block;
-    width: 100%;
-    margin-top: auto;
-    padding: 13px;
-    border-radius: 10px;
-    border: 1px solid var(--gold);
-    background: linear-gradient(
-        120deg,
-        #781D38,
-        #300A16
-    );
-    color: white;
-    font-weight: 600;
-    font-size: 17px;
-    transition: 0.3s;
-}
-
-.enter-button:hover {
-    background: var(--light-gold);
-    color: var(--dark);
-}
+/* ==================================
+   نهاية الصفحة
+================================== */
 
 footer {
+
     background: linear-gradient(
-        120deg, #300A16, #781D38, #300A16
+        135deg,
+        #E8D6BC,
+        #FBF7F2,
+        #E8D6BC
     );
-    color: var(--light-gold);
-    border-top: 2px solid var(--gold);
+
     text-align: center;
-    padding: 25px;
+    padding: 28px 20px;
+    border-top: 2px solid var(--gold);
+
+}
+
+footer strong {
+
+    font-size: 21px;
+
 }
 
 footer p {
-    color: white;
-    margin-top: 8px;
+
     font-family: Georgia, serif;
+    color: #785A40;
+    margin-top: 10px;
+
 }
 
-a:focus-visible {
-    outline: 3px solid #B99A60;
-    outline-offset: 4px;
+/* ==================================
+   النافذة التفاعلية
+================================== */
+
+dialog {
+
+    margin: auto;
+    width: 430px;
+    max-width: 90%;
+    padding: 30px;
+
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+    background: var(--cream);
+    color: var(--burgundy);
+    text-align: center;
+
+    box-shadow: 0 20px 80px #00000040;
+
 }
 
-@media (max-width: 850px) {
+dialog::backdrop {
 
-    .levels {
-        grid-template-columns: repeat(2,minmax(0,1fr));
+    background: #200810AA;
+
+}
+
+dialog h2 {
+
+    margin-bottom: 15px;
+
+}
+
+dialog p {
+
+    line-height: 1.8;
+    margin-bottom: 20px;
+
+}
+
+dialog button {
+
+    background: var(--burgundy);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 10px 30px;
+
+}
+
+/* ==================================
+   زر العودة إلى الأعلى
+================================== */
+
+.top-button {
+
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 100;
+
+    display: grid;
+    place-items: center;
+
+    width: 45px;
+    height: 45px;
+
+    background: var(--burgundy);
+    color: var(--light-gold);
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+
+    font-size: 23px;
+    box-shadow: var(--shadow);
+
+}
+
+/* ==================================
+   الأجهزة اللوحية
+================================== */
+
+@media (max-width: 1100px) {
+
+    .sections-grid {
+
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    }
+
+    nav a {
+
+        padding: 8px 12px;
+
     }
 
 }
 
-@media (max-width: 550px) {
+/* ==================================
+   الهواتف
+================================== */
+
+@media (max-width: 700px) {
 
     header {
-        justify-content: center;
+
+        padding: 12px 4%;
+        flex-wrap: wrap;
+        gap: 12px;
+
     }
 
-    .brand h2 {
-        font-size: 23px;
+    .logo {
+
+        width: 45px;
+        height: 45px;
+
+    }
+
+    .brand-en {
+
+        font-size: 21px;
+
+    }
+
+    .brand-ar {
+
+        font-size: 13px;
+
+    }
+
+    .menu-button {
+
+        display: block;
+
+    }
+
+    nav {
+
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        align-items: stretch;
+        text-align: center;
+
+    }
+
+    nav.open {
+
+        display: flex;
+
     }
 
     .hero {
-        padding: 40px 15px;
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .hero-content {
+
+        padding: 35px 15px;
+
+    }
+
+    .hero-image {
+
+        min-height: 230px;
+
+    }
+
+    .hero-image::after {
+
+        background: linear-gradient(
+            to bottom,
+            #300A16,
+            transparent 45%
+        );
+
     }
 
     .hero p {
+
         font-size: 16px;
+
     }
 
-    .levels {
-        grid-template-columns: 1fr;
+    .hero-button {
+
+        font-size: 16px;
+
     }
 
     main {
-        padding: 25px 5%;
+
+        padding: 25px 3%;
+
     }
 
-    .image-container {
-        height: 200px;
+    .sections-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+
+    }
+
+    .card-image {
+
+        height: 120px;
+
+    }
+
+    .card-title {
+
+        font-size: 14px;
+        min-height: 65px;
+        gap: 6px;
+
+    }
+
+    .card-title svg {
+
+        width: 20px;
+        height: 20px;
+
+    }
+
+    .search-box input {
+
+        padding: 12px;
+        font-size: 14px;
+
+    }
+
+    .search-box button {
+
+        padding: 10px 15px;
+
+    }
+
+    .value {
+
+        font-size: 15px;
+
+    }
+
+    footer strong {
+
+        font-size: 17px;
+
     }
 
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     * {
+
+        scroll-behavior: auto !important;
         transition: none !important;
+
     }
+
 }
 
 </style>
@@ -340,195 +897,981 @@ a:focus-visible {
 
 <body>
 
+<!-- مكتبة الأيقونات -->
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     style="display:none">
+
+<symbol id="education" viewBox="0 0 24 24">
+
+<path d="M2 9L12 3L22 9L12 15Z M6 12V18Q12 22 18 18V12"/>
+
+</symbol>
+
+<symbol id="book" viewBox="0 0 24 24">
+
+<path d="M12 5Q6 1 2 4V20Q7 17 12 21Q17 17 22 20V4Q18 1 12 5Z M12 5V21"/>
+
+</symbol>
+
+<symbol id="chart" viewBox="0 0 24 24">
+
+<path d="M3 3V21H22 M7 17V12H10V17 M13 17V8H16V17 M19 17V4H22V17"/>
+
+</symbol>
+
+<symbol id="game" viewBox="0 0 24 24">
+
+<path d="M6 7H18Q21 7 22 12L23 17Q23 21 19 19L15 15H9L5 19Q1 21 1 17L2 12Q3 7 6 7Z M5 12H11 M8 9V15 M16 11H17 M19 14H20"/>
+
+</symbol>
+
+<symbol id="building" viewBox="0 0 24 24">
+
+<path d="M3 22V8H10V22 M10 22V2H21V22 M1 22H23 M14 6H17 M14 10H17 M14 14H17 M14 18H17"/>
+
+</symbol>
+
+<symbol id="file" viewBox="0 0 24 24">
+
+<path d="M5 2H15L21 8V22H5Z M15 2V8H21 M9 12H17 M9 16H17"/>
+
+</symbol>
+
+<symbol id="globe" viewBox="0 0 24 24">
+
+<circle cx="12" cy="12" r="10"/>
+
+<ellipse cx="12" cy="12" rx="4" ry="10"/>
+
+<path d="M2 12H22 M4 7H20 M4 17H20"/>
+
+</symbol>
+
+<symbol id="ai" viewBox="0 0 24 24">
+
+<rect x="6" y="6" width="12" height="12" rx="2"/>
+
+<path d="M9 9H15V15H9Z M9 2V6 M15 2V6 M9 18V22 M15 18V22 M2 9H6 M2 15H6 M18 9H22 M18 15H22"/>
+
+</symbol>
+
+<symbol id="trophy" viewBox="0 0 24 24">
+
+<path d="M7 3H17V10Q17 15 12 15Q7 15 7 10Z M7 5H2V9Q2 13 8 13 M17 5H22V9Q22 13 16 13 M12 15V21 M6 21H18"/>
+
+</symbol>
+
+<symbol id="search" viewBox="0 0 24 24">
+
+<circle cx="10" cy="10" r="7"/>
+
+<path d="M15 15L22 22"/>
+
+</symbol>
+
+<symbol id="video" viewBox="0 0 24 24">
+
+<rect x="2" y="4" width="20" height="16" rx="3"/>
+
+<path d="M9 8L16 12L9 16Z"/>
+
+</symbol>
+
+<symbol id="bulb" viewBox="0 0 24 24">
+
+<path d="M8 17Q8 14 5 11A7 7 0 1 1 19 11Q16 14 16 17 M8 17H16 M9 20H15 M10 23H14"/>
+
+</symbol>
+
+<symbol id="mail" viewBox="0 0 24 24">
+
+<rect x="2" y="4" width="20" height="16" rx="2"/>
+
+<path d="M2 5L12 13L22 5"/>
+
+</symbol>
+
+<symbol id="people" viewBox="0 0 24 24">
+
+<circle cx="9" cy="7" r="4"/>
+
+<path d="M1 22V18Q1 13 9 13Q17 13 17 18V22 M17 3Q24 7 18 11 M19 14Q23 15 23 22"/>
+
+</symbol>
+
+</svg>
+
+<!-- القائمة العلوية -->
+
 <header>
 
-    <div class="brand">
+<a class="brand" href="#home">
 
-        <h2 dir="ltr">Business Platform</h2>
+<svg class="logo" viewBox="0 0 80 80" fill="none">
 
-        <p>منصة مسار الأعمال</p>
+<path d="M40 65 Q20 45 5 52 L12 35 Q30 34 40 53 Q50 34 68 35 L75 52 Q60 45 40 65Z"
+      fill="#D4B477"/>
 
-    </div>
+<path d="M25 40 V20 H34 V45 M38 45 V12 H47 V45 M51 40 V5 H60 V35"
+      stroke="#F3D99B"
+      stroke-width="4"/>
 
-    <a class="back" href="index.html">
-        → العودة إلى الصفحة الرئيسية
-    </a>
+<path d="M10 60 Q28 53 40 70 Q52 53 70 60"
+      stroke="#D4B477"
+      stroke-width="3"/>
+
+</svg>
+
+<div>
+
+<div class="brand-en" dir="ltr">
+Business Platform
+</div>
+
+<div class="brand-ar">
+منصة مسار الأعمال
+</div>
+
+</div>
+
+</a>
+
+<button class="menu-button"
+        id="menuButton"
+        aria-label="فتح القائمة"
+        aria-expanded="false"
+        aria-controls="navigation">
+
+☰
+
+</button>
+
+<nav id="navigation">
+
+<a href="#home">الرئيسية</a>
+
+<a href="#sections">أقسام المنصة</a>
+
+<a href="#about">عن المنصة</a>
+
+</nav>
 
 </header>
 
-<section class="hero">
+<!-- الواجهة الرئيسية -->
 
-    <svg viewBox="0 0 64 64"
-         aria-hidden="true">
+<section class="hero" id="home">
 
-        <path d="M3 22L32 8L61 22L32 36Z"/>
+<div class="hero-content">
 
-        <path d="M15 29V45Q32 58 49 45V29"/>
+<span class="hero-label" dir="ltr">
+BTEC BUSINESS
+</span>
 
-        <path d="M61 22V44"/>
+<h1>منصة مسار الأعمال</h1>
 
-        <circle cx="61" cy="47" r="3"/>
+<h2 dir="ltr">Business Platform</h2>
 
-    </svg>
+<p>نحو تعليم مبتكر ومستقبل مهني متميز</p>
 
-    <h1>المستويات الدراسية</h1>
+<a class="hero-button" href="#sections">
 
-    <h2 dir="ltr">Academic Levels</h2>
+استكشفي المنصة ←
 
-    <p>
-        رحلتك التعليمية نحو التميز المهني
-    </p>
+</a>
+
+</div>
+
+<div class="hero-image">
+
+<img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1800&q=90"
+     alt="مكتبة تعليمية"
+     fetchpriority="high"
+     onerror="this.hidden=true">
+
+</div>
 
 </section>
 
-<main>
+<!-- أقسام المنصة -->
 
-    <div class="breadcrumb">
+<main id="sections">
 
-        <a href="index.html">الرئيسية</a>
+<h2 class="section-heading">
+استكشفي عالم الأعمال
+</h2>
 
-        / المستويات الدراسية
+<form class="search-box" id="searchForm">
 
-    </div>
+<input type="search"
+       id="searchInput"
+       placeholder="ابحثي في منصة مسار الأعمال..."
+       aria-label="البحث في أقسام المنصة">
 
-    <h2 class="section-heading">
-        اختاري المستوى الدراسي
-    </h2>
+<button type="submit" aria-label="بحث">
 
-    <div class="levels">
+<svg viewBox="0 0 24 24"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="2">
 
-        <!-- المستوى الأول -->
+<use href="#search"/>
 
-        <article class="level-card">
+</svg>
 
-            <div class="image-container">
+</button>
 
-                <img
-                src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1000&q=90"
-                alt="كتب ومصادر تعليمية">
+</form>
 
-                <span class="level-number">
-                    Level 1
-                </span>
+<div class="sections-grid" id="sectionsGrid">
 
-            </div>
+<!-- 1. المستويات الدراسية -->
 
-            <div class="card-content">
+<a class="section-card" href="levels.html">
 
-                <h2>المستوى الأول</h2>
+<div class="card-image">
 
-                <h3>Level 1</h3>
+<span class="fallback-icon">🎓</span>
 
-                <p>
-                    المصادر التعليمية والأنشطة
-                    والمحتوى الدراسي الخاص
-                    بالمستوى الأول.
-                </p>
+<img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=900&q=90"
+     alt=""
+     loading="lazy"
+     onerror="this.hidden=true">
 
-                <a class="enter-button"
-                   href="level1.html">
+</div>
 
-                    دخول المستوى ←
+<div class="card-title">
 
-                </a>
+<svg fill="none" stroke-width="1.6">
 
-            </div>
+<use href="#education"/>
 
-        </article>
+</svg>
 
-        <!-- المستوى الثاني -->
+<span>المستويات الدراسية</span>
 
-        <article class="level-card">
+</div>
 
-            <div class="image-container">
+</a>
 
-                <img
-                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=90"
-                alt="حاسوب وتحليل بيانات الأعمال">
+<!-- 2. الكتب والمراجع -->
 
-                <span class="level-number">
-                    Level 2
-                </span>
+<a class="section-card"
+   href="library.html"
+   data-pending="true">
 
-            </div>
+<div class="card-image">
 
-            <div class="card-content">
+<span class="fallback-icon">📚</span>
 
-                <h2>المستوى الثاني</h2>
+<img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=90"
+     alt=""
+     loading="lazy"
+     onerror="this.hidden=true">
 
-                <h3>Level 2</h3>
+</div>
 
-                <p>
-                    المصادر التعليمية والوحدات
-                    والأنشطة التطبيقية الخاصة
-                    بالمستوى الثاني.
-                </p>
+<div class="card-title">
 
-                <a class="enter-button"
-                   href="level2.html">
+<svg fill="none" stroke-width="1.6">
 
-                    دخول المستوى ←
+<use href="#book"/>
 
-                </a>
+</svg>
 
-            </div>
+<span>كتب ومراجع</span>
 
-        </article>
+</div>
 
-        <!-- المستوى الثالث -->
+</a>
 
-        <article class="level-card">
+<!-- 3. قاموس الأعمال -->
 
-            <div class="image-container">
+<a class="section-card"
+   href="dictionary.html"
+   data-pending="true">
 
-                <img
-                src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1000&q=90"
-                alt="بيئة الأعمال المهنية">
+<div class="card-image">
 
-                <span class="level-number">
-                    Level 3
-                </span>
+<span class="fallback-icon">📖</span>
 
-            </div>
+<img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=90"
+     alt=""
+     loading="lazy"
+     onerror="this.hidden=true">
 
-            <div class="card-content">
+</div>
 
-                <h2>المستوى الثالث</h2>
+<div class="card-title">
 
-                <h3>Level 3</h3>
+<svg fill="none" stroke-width="1.6">
 
-                <p>
-                    المصادر التعليمية والوحدات
-                    والمهارات المهنية المتقدمة
-                    الخاصة بالمستوى الثالث.
-                </p>
+<use href="#book"/>
 
-                <a class="enter-button"
-                   href="level3.html">
+</svg>
 
-                    دخول المستوى ←
+<span>قاموس الأعمال</span>
 
-                </a>
+</div>
 
-            </div>
+</a>
 
-        </article>
+<!-- 4. مختبر أدوات الأعمال -->
 
-    </div>
+<a class="section-card"
+   href="tools.html"
+   data-pending="true">
+
+<div class="card-image">
+
+<span class="fallback-icon">📊</span>
+
+<img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=90"
+     alt=""
+     loading="lazy"
+     onerror="this.hidden=true">
+
+</div>
+
+<div class="card-title">
+
+<svg fill="none" stroke-width="1.6">
+
+<use href="#chart"/>
+
+</svg>
+
+<span>مختبر أدوات الأعمال</span>
+
+</div>
+
+</a>
+
+<!-- 5. الألعاب التعليمية -->
+
+<a class="section-card"
+   href="games.html"
+   data-pending="true">
+
+<div class="card-image">
+
+<span class="fallback-icon">🎮</span>
+
+<img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=900&q=90"
+     alt=""
+     loading="lazy"
+     onerror="this.hidden=true">
+
+</div>
+
+<div class="card-title">
+
+<svg fill="none" stroke-width="1.6">
+
+<use href="#game"/>
+
+</svg>
+
+<span>الألعاب التعليمية</span>
+
+</div>
+
+</a>
+
+<!-- 6. محاكاة الأعمال -->
+
+<a class="section-card"
+   href="simulation.html"
+   data-pending="true">
+
+<div class="card-image">
+
+<span class="fallback-icon">🏢</span>
+
+<img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=90"
+     alt=""
+     loading="lazy"
+     onerror="this.hidden=true">
+
+</div>
+
+<div class="card-title">
+
+<svg fill="none" stroke-width="1.6">
+
+<use href="#building"/>
+
+</svg>
+
+<span>محاكاة الأعمال الافتراضي</span>
+
+</div>
+
+</a>
+
+<!-- 7. دراسات الحالة -->
+
+<a class="section-card"
+   href="cases.html"
+   data-pending="true">
+
+<div class="card-image">
+
+<span class="fallback-icon">📋</span>
+
+<img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=90"
+     alt=""
+     loading="lazy"
+     onerror="this.hidden=true">
+
+</div>
+
+<div class="card-title">
+
+<svg fill="none" stroke-width="1.6">
+
+<use href="#file"/>
+
+</svg>
+
+<span>دراسات الحالة</span>
+
+</div>
+
+</a>
+
+<!-- 8. المواقع الرسمية للشركات -->
+
+<a class="section-card"
+   href="companies.html"
+   data-pending="true">
+
+<div class="card-image">
+
+<span class="fallback-icon">🌐</span>
+
+<img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=90"
+     alt=""
+     loading="lazy"
+     onerror="this.hidden=true">
+
+</div>
+
+<div class="card-title">
+
+<svg fill="none" stroke-width="1.6">
+
+<use href="#globe"/>
+
+</svg>
+
+<span>المواقع الرسمية للشركات</span>
+
+</div>
+
+</a>
+
+<!-- 9. الذكاء الاصطناعي -->
+
+<a class="section-card"
+   href="ai.html"
+   data-pending="true">
+
+<div class="card-image">
+
+<span class="fallback-icon">🤖</span>
+
+<img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=90"
+     alt=""
+     loading="lazy"
+     onerror="this.hidden=true">
+
+</div>
+
+<div class="card-title">
+
+<svg fill="none" stroke-width="1.6">
+
+<use href="#ai"/>
+
+</svg>
+
+<span>أدوات الذكاء الاصطناعي</span>
+
+</div>
+
+</a>
+
+<!-- 10. القوالب والنماذج -->
+
+<a class="section-card"
+   href="templates.html"
+   data-pending="true">
+
+<div class="card-image">
+
+<span class="fallback-icon">📑</span>
+
+<img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=90"
+     alt=""
+     loading="lazy"
+     onerror="this.hidden=true">
+
+</div>
+
+<div class="card-title">
+
+<svg fill="none" stroke-width="1.6">
+
+<use href="#file"/>
+
+</svg>
+
+<span>القوالب والنماذج</span>
+
+</div>
+
+</a>
+
+<!-- 11. إبداعات الطالبات -->
+
+<a class="section-card"
+   href="projects.html"
+   data-pending="true">
+
+<div class="card-image">
+
+<span class="fallback-icon">🏆</span>
+
+<img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=90"
+     alt=""
+     loading="lazy"
+     onerror="this.hidden=true">
+
+</div>
+
+<div class="card-title">
+
+<svg fill="none" stroke-width="1.6">
+
+<use href="#trophy"/>
+
+</svg>
+
+<span>إبداعات الطالبات</span>
+
+</div>
+
+</a>
+
+<!-- 12. مهارات البحث والتوثيق -->
+
+<a class="section-card"
+   href="research.html"
+   data-pending="true">
+
+<div class="card-image">
+
+<span class="fallback-icon">🔍</span>
+
+<img src="https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=900&q=90"
+     alt=""
+     loading="lazy"
+     onerror="this.hidden=true">
+
+</div>
+
+<div class="card-title">
+
+<svg fill="none" stroke-width="1.6">
+
+<use href="#search"/>
+
+</svg>
+
+<span>مهارات البحث والتوثيق</span>
+
+</div>
+
+</a>
+
+<!-- 13. الفيديوهات التعليمية -->
+
+<a class="section-card"
+   href="videos.html"
+   data-pending="true">
+
+<div class="card-image">
+
+<span class="fallback-icon">🎬</span>
+
+<img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=90"
+     alt=""
+     loading="lazy"
+     onerror="this.hidden=true">
+
+</div>
+
+<div class="card-title">
+
+<svg fill="none" stroke-width="1.6">
+
+<use href="#video"/>
+
+</svg>
+
+<span>الفيديوهات التعليمية</span>
+
+</div>
+
+</a>
+
+<!-- 14. التعلم الريادي -->
+
+<a class="section-card"
+   href="entrepreneurship.html"
+   data-pending="true">
+
+<div class="card-image">
+
+<span class="fallback-icon">💡</span>
+
+<img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=90"
+     alt=""
+     loading="lazy"
+     onerror="this.hidden=true">
+
+</div>
+
+<div class="card-title">
+
+<svg fill="none" stroke-width="1.6">
+
+<use href="#bulb"/>
+
+</svg>
+
+<span>التعلم الريادي</span>
+
+</div>
+
+</a>
+
+<!-- 15. التواصل والاقتراحات -->
+
+<a class="section-card"
+   href="contact.html"
+   data-pending="true">
+
+<div class="card-image">
+
+<span class="fallback-icon">✉️</span>
+
+<img src="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?auto=format&fit=crop&w=900&q=90"
+     alt=""
+     loading="lazy"
+     onerror="this.hidden=true">
+
+</div>
+
+<div class="card-title">
+
+<svg fill="none" stroke-width="1.6">
+
+<use href="#mail"/>
+
+</svg>
+
+<span>التواصل والاقتراحات</span>
+
+</div>
+
+</a>
+
+</div>
+
+<p id="noResults" role="status" hidden>
+
+لا توجد نتائج مطابقة للبحث.
+
+</p>
 
 </main>
 
+<!-- شريط القيم -->
+
+<section class="values">
+
+<div class="value">
+
+<svg fill="none" stroke-width="1.6">
+
+<use href="#trophy"/>
+
+</svg>
+
+التميز
+
+</div>
+
+<div class="value">
+
+<svg fill="none" stroke-width="1.6">
+
+<use href="#bulb"/>
+
+</svg>
+
+الابتكار
+
+</div>
+
+<div class="value">
+
+<svg fill="none" stroke-width="1.6">
+
+<use href="#chart"/>
+
+</svg>
+
+الريادة
+
+</div>
+
+<div class="value">
+
+<svg fill="none" stroke-width="1.6">
+
+<use href="#people"/>
+
+</svg>
+
+التمكين
+
+</div>
+
+<div class="value">
+
+<svg fill="none" stroke-width="1.6">
+
+<use href="#building"/>
+
+</svg>
+
+التطبيق العملي
+
+</div>
+
+</section>
+
+<!-- عن المنصة -->
+
+<section class="about" id="about">
+
+<h2>عن منصة مسار الأعمال</h2>
+
+<p>
+
+منصة تعليمية رقمية متكاملة تهدف إلى تطوير المعرفة
+والمهارات المهنية لدى طالبات تخصص الأعمال BTEC،
+من خلال توفير المصادر التعليمية والأدوات الرقمية
+التفاعلية والمحاكاة المهنية، وتعزيز الابتكار
+والريادة والتعلم التطبيقي.
+
+</p>
+
+</section>
+
+<!-- نهاية الصفحة -->
+
 <footer>
 
-    <strong>
-        إعداد وتصميم: المعلمة رانيا غفري
-    </strong>
+<strong>
 
-    <p dir="ltr">
-        Business Platform | BTEC Business
-    </p>
+إعداد وتصميم: المعلمة رانيا غفري
+
+</strong>
+
+<p dir="ltr">
+
+Business Platform | BTEC Business
+
+</p>
 
 </footer>
+
+<!-- زر العودة إلى الأعلى -->
+
+<a class="top-button"
+   href="#home"
+   aria-label="العودة إلى الأعلى">
+
+↑
+
+</a>
+
+<!-- نافذة الأقسام قيد الإعداد -->
+
+<dialog id="sectionDialog">
+
+<h2 id="dialogTitle"></h2>
+
+<p>
+
+هذا القسم قيد إعداد المحتوى التعليمي.
+
+</p>
+
+<form method="dialog">
+
+<button>إغلاق</button>
+
+</form>
+
+</dialog>
+
+<script>
+
+/* ==================================
+   محرك البحث
+================================== */
+
+const searchInput =
+    document.getElementById("searchInput");
+
+const cards =
+    document.querySelectorAll(".section-card");
+
+function normalizeArabic(text) {
+
+    return text
+
+        .toLowerCase()
+
+        .replace(/[\u064B-\u065F\u0670]/g, "")
+
+        .replace(/[أإآ]/g, "ا")
+
+        .replace(/ى/g, "ي")
+
+        .replace(/ة/g, "ه")
+
+        .trim();
+
+}
+
+function searchSections() {
+
+    const query =
+        normalizeArabic(searchInput.value);
+
+    let count = 0;
+
+    cards.forEach(function(card) {
+
+        const title = normalizeArabic(
+
+            card.querySelector(".card-title")
+                .textContent
+
+        );
+
+        const match = title.includes(query);
+
+        card.hidden = !match;
+
+        if (match) {
+
+            count++;
+
+        }
+
+    });
+
+    document.getElementById("noResults")
+        .hidden = count !== 0;
+
+}
+
+searchInput.addEventListener(
+    "input",
+    searchSections
+);
+
+document.getElementById("searchForm")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        searchSections();
+
+    });
+
+/* ==================================
+   قائمة الهاتف
+================================== */
+
+const menuButton =
+    document.getElementById("menuButton");
+
+const navigation =
+    document.getElementById("navigation");
+
+menuButton.addEventListener("click", function() {
+
+    const open =
+        navigation.classList.toggle("open");
+
+    menuButton.setAttribute(
+        "aria-expanded",
+        String(open)
+    );
+
+});
+
+navigation.querySelectorAll("a")
+    .forEach(function(link) {
+
+        link.addEventListener("click", function() {
+
+            navigation.classList.remove("open");
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+        });
+
+    });
+
+/* ==================================
+   الأقسام قيد إعداد المحتوى
+================================== */
+
+document.querySelectorAll('[data-pending="true"]')
+    .forEach(function(card) {
+
+        card.addEventListener("click", function(event) {
+
+            event.preventDefault();
+
+            const title = card.querySelector(
+                ".card-title span"
+            ).textContent;
+
+            document.getElementById("dialogTitle")
+                .textContent = title;
+
+            document.getElementById("sectionDialog")
+                .showModal();
+
+        });
+
+    });
+
+</script>
 
 </body>
 
