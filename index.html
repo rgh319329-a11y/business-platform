@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Platform | منصة مسار الأعمال</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #071321;
+  --gold: #D4AF37;
+  --light-gold: #FFE4A1;
+  --card: #102238;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at top left,
+    #203D59, #071321 55%);
+  color: white;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 22px 6%;
+  background: #071321;
+  border-bottom: 1px solid #D4AF3766;
+}
+
+.logo {
+  color: var(--light-gold);
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 95px 20px 80px;
+  background:
+    radial-gradient(circle at center,
+    #D4AF3715, transparent 65%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 550px;
+  height: 550px;
+  border: 1px solid #D4AF3722;
+  border-radius: 50%;
+  top: -250px;
+  left: -180px;
+  box-shadow: 0 0 100px #D4AF3715;
+  pointer-events: none;
+}
+
+.tag {
+  display: inline-block;
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  padding: 8px 25px;
+  color: var(--light-gold);
+  letter-spacing: 3px;
+}
+
+.hero h1 {
+  font-family: 'Alexandria', sans-serif;
+  font-size: clamp(38px, 6vw, 80px);
+  margin: 25px 0 10px;
+  background: linear-gradient(
+    135deg, #FFF5D6, #D4AF37, #FFE4A1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero h2 {
+  font-size: clamp(24px, 4vw, 42px);
+  font-weight: 400;
+  margin: 10px;
+}
+
+.hero p {
+  color: #BBCBDD;
+  font-size: 20px;
+  line-height: 1.9;
+}
+
+.explore {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 15px 35px;
+  border-radius: 10px;
+  background: linear-gradient(
+    135deg, #FFE4A1, #B88724);
+  color: #071321;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 0 30px #D4AF3733;
+}
+
+.search-box {
+  max-width: 650px;
+  margin: 20px auto 40px;
+  padding: 0 20px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 18px 25px;
+  border-radius: 40px;
+  border: 1px solid var(--gold);
+  background: #102238;
+  color: white;
+  font: inherit;
+  outline-color: var(--light-gold);
+}
+
+.section-title {
+  text-align: center;
+  font-family: 'Alexandria', sans-serif;
+  color: var(--light-gold);
+  margin: 40px 0 30px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(210px, 1fr));
+  gap: 22px;
+  max-width: 1400px;
+  margin: auto;
+  padding: 0 5% 60px;
+}
+
+.card {
+  background: linear-gradient(
+    145deg, #152B43, #091727);
+  border: 1px solid #D4AF3766;
+  border-radius: 18px;
+  padding: 30px 18px;
+  text-align: center;
+  cursor: pointer;
+  transition: .3s;
+  color: white;
+  font: inherit;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: var(--light-gold);
+  box-shadow: 0 10px 35px #D4AF3733;
+}
+
+.card .icon {
+  font-size: 42px;
+  display: block;
+  margin-bottom: 18px;
+}
+
+.card h3 {
+  font-size: 18px;
+  color: var(--light-gold);
+}
+
+.card p {
+  color: #B9C7D8;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.values {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 35px;
+  padding: 35px 20px;
+  border-top: 1px solid #D4AF3744;
+  border-bottom: 1px solid #D4AF3744;
+  color: var(--light-gold);
+}
+
+#about {
+  max-width: 850px;
+  margin: auto;
+  padding: 45px 25px;
+  text-align: center;
+  line-height: 2;
+}
+
+footer {
+  background: #040C15;
+  padding: 35px 20px;
+  text-align: center;
+  color: var(--gold);
+  border-top: 1px solid #D4AF3744;
+}
+
+footer p {
+  color: #A7B7CA;
+}
+
+dialog {
+  background: #102238;
+  color: white;
+  border: 1px solid var(--gold);
+  border-radius: 15px;
+  padding: 25px;
+  max-width: 90%;
+}
+
+dialog::backdrop {
+  background: #000B;
+}
+
+dialog button {
+  padding: 10px 25px;
+  background: var(--gold);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  header {
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 14px;
+    font-size: 14px;
+  }
+
+  .hero {
+    padding: 55px 15px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 0 15px 35px;
+  }
+
+  .card {
+    padding: 20px 10px;
+  }
+
+  .card h3 {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo" dir="ltr">
+    ◈ Business Platform
+  </div>
+
+  <nav>
+    <a href="#home">الرئيسية</a>
+    <a href="#sections">أقسام المنصة</a>
+    <a href="#about">عن المنصة</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+
+  <span class="tag">BTEC BUSINESS</span>
+
+  <h1>منصة مسار الأعمال</h1>
+
+  <h2 dir="ltr">Business Platform</h2>
+
+  <p>
+    منصة تعليمية رقمية متكاملة لتخصص الأعمال
+    <br>
+    نحو تعليم مبتكر ومستقبل مهني متميز
+  </p>
+
+  <a class="explore" href="#sections">
+    استكشفي المنصة ←
+  </a>
+
+</section>
+
+<section id="sections">
+
+  <h2 class="section-title">
+    استكشفي عالم الأعمال
+  </h2>
+
+  <div class="search-box">
+    <input type="search"
+      id="search"
+      aria-label="البحث في أقسام المنصة"
+      placeholder="ابحثي في منصة مسار الأعمال...">
+  </div>
+
+  <div class="grid" id="cards"></div>
+
+  <p id="empty" hidden style="text-align:center">
+    لا توجد نتائج مطابقة للبحث.
+  </p>
+
+</section>
+
+<section class="values">
+  <span>✦ التميز</span>
+  <span>✦ الابتكار</span>
+  <span>✦ الريادة</span>
+  <span>✦ التمكين</span>
+  <span>✦ التطبيق العملي</span>
+</section>
+
+<section id="about">
+  <h2 class="section-title">عن المنصة</h2>
+  <p>
+    منصة تعليمية رقمية تهدف إلى تطوير مهارات
+    طالبات تخصص الأعمال BTEC، من خلال
+    المصادر التعليمية والأدوات الرقمية
+    والتعلم التفاعلي والمحاكاة المهنية،
+    وربط المعرفة النظرية بالتطبيق العملي.
+  </p>
+</section>
+
+<footer>
+  <h3>Business Platform</h3>
+  <p>منصة مسار الأعمال</p>
+  <strong>
+    إعداد وتصميم: المعلمة رانيا غفري
+  </strong>
+</footer>
+
+<dialog id="notice">
+  <h2 id="noticeTitle"></h2>
+  <p>سيتم إضافة محتوى هذا القسم لاحقًا.</p>
+  <form method="dialog">
+    <button>إغلاق</button>
+  </form>
+</dialog>
+
+<script>
+
+const sections = [
+
+  ["🎓", "المستويات الدراسية",
+   "استكشاف المستويات التعليمية", ""],
+
+  ["📖", "الوحدات الدراسية",
+   "المحتوى التعليمي لتخصص الأعمال", ""],
+
+  ["📚", "كتب ومراجع",
+   "مصادر المعرفة والتعلم", ""],
+
+  ["📑", "قاموس الأعمال",
+   "المصطلحات والمفاهيم المهنية", ""],
+
+  ["📊", "مختبر أدوات الأعمال",
+   "أدوات وحاسبات الأعمال التفاعلية", ""],
+
+  ["🎮", "الألعاب التعليمية",
+   "تحديات ومسابقات تعليمية", ""],
+
+  ["🏢", "محاكاة الأعمال الافتراضي",
+   "تجربة إدارة الشركات واتخاذ القرارات", ""],
+
+  ["🌐", "دراسات حالة وشركات",
+   "استكشاف عالم الأعمال الحقيقي", ""],
+
+  ["🤖", "أدوات الذكاء الاصطناعي",
+   "تقنيات داعمة للتعلم والابتكار", ""],
+
+  ["📋", "القوالب والنماذج",
+   "نماذج وأدوات تطبيقية", ""],
+
+  ["🏆", "إبداعات الطالبات",
+   "المشروعات والإنجازات المتميزة", ""],
+
+  ["🔍", "مهارات البحث والتوثيق",
+   "البحث العلمي وتوثيق المصادر", ""],
+
+  ["🎬", "الفيديوهات التعليمية",
+   "محتوى مرئي داعم للتعلم", ""],
+
+  ["💡", "التعلم الريادي",
+   "الابتكار وريادة الأعمال", ""],
+
+  ["✉️", "التواصل والاقتراحات",
+   "المشاركة في تطوير المنصة", ""]
+
+];
+
+const cards = document.getElementById("cards");
+
+sections.forEach(([icon, title, desc, link]) => {
+
+  const card = document.createElement("button");
+
+  card.className = "card";
+  card.type = "button";
+
+  card.innerHTML = `
+    <span class="icon">${icon}</span>
+    <h3>${title}</h3>
+    <p>${desc}</p>
+  `;
+
+  card.onclick = function() {
+
+    if (link) {
+      window.location.href = link;
+    } else {
+      document.getElementById("noticeTitle")
+        .textContent = title;
+
+      document.getElementById("notice")
+        .showModal();
+    }
+
+  };
+
+  cards.appendChild(card);
+
+});
+
+document.getElementById("search")
+.addEventListener("input", function() {
+
+  const value = this.value.trim().toLowerCase();
+  let count = 0;
+
+  document.querySelectorAll(".card")
+  .forEach(card => {
+
+    const match = card.textContent
+      .toLowerCase().includes(value);
+
+    card.hidden = !match;
+
+    if (match) count++;
+
+  });
+
+  document.getElementById("empty")
+    .hidden = count !== 0;
+
+});
+
+</script>
+
+</body>
+</html>
